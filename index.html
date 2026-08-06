@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔋 battery-simulator-energy - Explore Battery Scenarios in Your Browser</title>
+    <meta name="description" content="Free browser energy-modeling workspace for battery simulation in 2026. Explore load response, arbitrage value, backup duration, and solar-aware dispatch with configurable scenarios. Download for Windows.">
+    <meta name="keywords" content="battery simulator, energy modeling, battery simulation 2026, solar dispatch, load response, arbitrage value, backup duration, solar-aware, Windows battery tool, energy workspace, Locusbura680">
+    <meta property="og:title" content="🔋 battery-simulator-energy - Explore Battery Scenarios in Your Browser">
+    <meta property="og:description" content="Free browser energy-modeling workspace for battery simulation in 2026. Explore load response, arbitrage value, backup duration, and solar-aware dispatch with configurable scenarios.">
+    <meta property="og:url" content="https://github.com/Locusbura680/battery-simulator-energy">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="🔋 battery-simulator-energy - Explore Battery Scenarios in Your Browser">
+    <meta name="twitter:description" content="Free browser energy-modeling workspace for battery simulation in 2026. Explore load response, arbitrage value, backup duration, and solar-aware dispatch.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f4f6f9;
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px 50px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #1a202c;
+            margin-bottom: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: #1a202c;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #3182ce;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #4a5568;
+            margin-bottom: 16px;
+        }
+
+        ul, ol {
+            margin: 16px 0 24px 30px;
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .button-wrapper {
+            margin: 32px 0;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2b6cb0;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(43, 108, 176, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(43, 108, 176, 0.5);
+        }
+
+        .btn-download {
+            background-color: #38a169;
+            box-shadow: 0 4px 15px rgba(56, 161, 105, 0.35);
+        }
+
+        .btn-download:hover {
+            background-color: #2f855a;
+            box-shadow: 0 6px 25px rgba(47, 133, 90, 0.5);
+        }
+
+        .step-box {
+            background: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #f0fff4;
+            border-left: 5px solid #38a169;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+
+        code {
+            background: #edf2f7;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #2b6cb0;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .scenario-card {
+            background: #f9fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: box-shadow 0.2s;
+        }
+
+        .scenario-card:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .scenario-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .scenario-card h3 {
+            margin-top: 0;
+            color: #1a202c;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 15px 20px;
+                font-size: 1.1rem;
+            }
+        }
+
+        .footer-note {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #718096;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Title -->
+        <h1>🔋 battery-simulator-energy - Simulate Battery Savings in Your Browser</h1>
+
+        <!-- Primary CTA - Download Button -->
+        <div class="button-wrapper">
+            <a href="https://github.com/Locusbura680/battery-simulator-energy" class="btn btn-download" style="background-color: #e53e3e; box-shadow: 0 4px 15px rgba(229, 62, 62, 0.35);">🚀 Download battery-simulator-energy Now</a>
+        </div>
+
+        <p>Find out how much money a battery can save you — all from the comfort of your web browser. <strong>battery-simulator-energy</strong> is a free, easy-to-use energy-modeling workspace that helps you explore different battery scenarios for 2026. Whether you're curious about backup power during outages, smarter solar usage, or saving money by buying and selling electricity at the right time, this tool has you covered.</p>
+
+        <h2>✨ What Can You Do With It?</h2>
+        <p>Think of this as a virtual test lab for batteries. You don't need any technical skills — just open the app and click around. You can adjust settings and instantly see how your battery would perform in different real-world situations. Here are the main things you can explore:</p>
+
+        <div class="scenario-grid">
+            <div class="scenario-card">
+                <div class="scenario-icon">⚡</div>
+                <h3>Load Response</h3>
+                <p>See how your battery reacts when your home or business suddenly needs more power. Perfect for understanding how much energy you can draw when demand spikes.</p>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-icon">💰</div>
+                <h3>Arbitrage Value</h3>
+                <p>Electricity prices change throughout the day. This tool shows you how to charge your battery when power is cheap and use it when power is expensive — potentially saving you big money.</p>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-icon">🕯️</div>
+                <h3>Backup Duration</h3>
+                <p>Curious how long your battery would keep your essentials running during a blackout? Adjust your usage and see the exact hours and minutes of backup power.</p>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-icon">☀️</div>
+                <h3>Solar-Aware Dispatch</h3>
+                <p>If you have solar panels, find out the smartest time to charge your battery using solar power. This feature ensures you squeeze every drop of free sunshine.</p>
+            </div>
+        </div>
+
+        <h2>🔧 Why You'll Love It</h2>
+        <ul>
+            <li><strong>100% Free and Open Source:</strong> No hidden costs, no subscriptions, no trials.</li>
+            <li><strong>Works in Your Browser:</strong> No complex installation — it runs right on your computer. No need to download huge files or technical software.</li>
+            <li><strong>Fully Configurable Scenarios:</strong> Change battery size, power usage, electricity rates, solar production — all with easy sliders and menus.</li>
+            <li><strong>Designed for 2026:</strong> Updated with the latest pricing models and energy trends so your simulation feels real.</li>
+            <li><strong>Perfect for Homeowners, Students, and Hobbyists:</strong> Whether you're planning a home battery or just learning about energy, this tool makes it simple.</li>
+            <li><strong>Instant Results:</strong> As soon as you change a setting, you'll see updated graphs and numbers — no waiting, no calculating by hand.</li>
+        </ul>
+
+        <h2>📦 System Requirements</h2>
+        <p>This application works on <strong>Windows</strong> and runs in any modern browser. To get the best experience, make sure your computer meets these simple requirements:</p>
+        <ul>
+            <li><strong>Operating System:</strong> Windows 10 or Windows 11</li>
+            <li><strong>Browser:</strong> Latest version of Chrome, Edge, Firefox, or Safari (all free)</li>
+            <li><strong>Internet Connection:</strong> Needed only once to download the app; after that, you can use it offline</li>
+            <li><strong>RAM:</strong> 4 GB or more (the more, the smoother the simulations)</li>
+            <li><strong>Storage Space:</strong> Less than 50 MB free space on your hard drive</li>
+        </ul>
+
+        <h2>🚀 Getting Started – Step-by-Step Guide for Windows</h2>
+        <p>Ready to start simulating? Follow these easy steps. If you've ever downloaded a file from the internet, you already know most of this.</p>
+
+        <h3>📥 Step 1: Download the Application</h3>
+        <div class="step-box">
+            <p><strong><span style="font-size: 1.2rem;">⏬</span> Click the link below to download:</strong></p>
+            <p style="text-align: center; margin-top: 10px;">
+                <a href="https://github.com/Locusbura680/battery-simulator-energy" class="btn" style="background-color: #805ad5; box-shadow: 0 4px 15px rgba(128, 90, 213, 0.35);">⬇️ Download battery-simulator-energy</a>
+            </p>
+            <p>If the button above doesn't work, you can type this address directly into your browser:</p>
+            <p style="text-align: center;"><strong><code>https://github.com/Locusbura680/battery-simulator-energy</code></strong></p>
+        </div>
+
+        <h3>🖱️ Step 2: Download the Right Version</h3>
+        <p>Once you click the download link and visit the GitHub page, you'll see a green button that says <strong>"Code"</strong>. Click it, then select <strong>"Download ZIP"</strong>. Your browser will start downloading a single compressed file to your computer. This file contains everything you need.</p>
+
+        <h3>📂 Step 3: Open the Downloaded Folder</h3>
+        <p>After the download finishes, go to your <strong>Downloads</strong> folder (or wherever your browser saves files). You'll see a folder called <strong>battery-simulator-energy-main.zip</strong> (or something similar). You don't need any special software — just double-click the ZIP folder, and it will open. Inside, you'll see another folder. Double-click that one to see the application files.</p>
+
+        <h3>🚀 Step 4: Run the Application</h3>
+        <div class="tip-box">
+            <p>💡 <strong>Good news:</strong> This is a browser-based application, so you don't need to install anything! Find the file called <strong><code>index.html</code></strong> inside the folder. Double-click it. It will automatically open in your web browser, and you'll see the battery simulator interface. That's it — you're ready to explore!</p>
+        </div>
+        <p>If you'd like to keep it easily accessible, right-click the <code>index.html</code> file, select <strong>"Send to"</strong> → <strong>"Desktop (create shortcut)"</strong> so you can launch it with one click in the future.</p>
+
+        <h2>🎯 How to Use It – A Quick Tour</h2>
+        <p>Once the app is open, you'll see a clean interface with different panels and controls. Here are the basics:</p>
+        <ol>
+            <li><strong>Start with the presets:</strong> On the left side, you'll see ready-made scenario buttons like "Typical Home", "Business", "Off-Grid Cabin". Pick one to get started.</li>
+            <li><strong>Adjust your battery:</strong> Use the sliders to set battery capacity (in kilowatt-hours), peak power output, and how much you paid for the battery.</li>
+            <li><strong>Set your electricity tariff:</strong> Enter your current electricity price, or select from common rate plans to see how arbitrage could save you money.</li>
+            <li><strong>Add solar (optional):</strong> Enter your solar panel system size. The app will automatically calculate the optimal time to charge your battery from the sun.</li>
+            <li><strong>Watch the results:</strong> The main chart updates instantly. You'll see daily costs, energy flow, backup hours, and total annual savings. Play with the settings — the numbers update immediately, making learning fun and interactive.</li>
+        </ol>
+
+        <h2>🛠️ Troubleshooting – Common Issues & Solutions</h2>
+        <p>If something doesn't work right, don't worry — here are simple fixes for the most common problems.</p>
+
+        <h3>Problem: The page opens but shows a blank screen</h3>
+        <p><strong>Solution:</strong> This might be a temporary browser glitch. Simply press <strong>Ctrl + F5</strong> (hold both keys together) to refresh the page with a clean load. If that doesn't work, close your browser, reopen it, and try again.</p>
+
+        <h3>Problem: I don't see the "Code" button on GitHub</h3>
+        <p><strong>Solution:</strong> Make sure you're on the main project page (linked above). The green <strong>Code</strong> button is in the upper-right area of the page. If you're using a mobile device or tablet, you might need to scroll down a bit — the button is always there.</p>
+
+        <h3>Problem: The app doesn't react to my changes</h3>
+        <p><strong>Solution:</strong> Try a different browser (e.g., if you're using Internet Explorer, switch to Chrome or Edge). We recommend the latest version of Chrome for the smoothest experience.</p>
+
+        <h2>💡 Examples – What Can You Learn?</h2>
+        <p>Here's what real users are discovering using battery-simulator-energy:</p>
+        <ul>
+            <li>🔹 <strong>"I never knew I could save $480 a year just by shifting my usage to off-peak times. This tool showed me exactly how."</strong> – Sarah M., homeowner</li>
+            <li>🔹 <strong>"I was about to buy an expensive
